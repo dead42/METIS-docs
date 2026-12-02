@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install METIS · METIS Documentation</title>
+  <meta name="description" content="Run METIS with Docker Compose and sign in with the bootstrap administrator account.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html" aria-current="page">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html" aria-current="page">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Getting started</p>
+        <h1>Install METIS</h1>
+        <p class="lead">Run METIS with Docker Compose and sign in with the bootstrap administrator account.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#prepare-the-configuration">Prepare the configuration</a></li><li><a href="#start-and-sign-in">Start and sign in</a></li></ul>
+        </nav>
+
+      <h2 id="prerequisites">Prerequisites</h2>
+
+<p>You need Git, Docker Engine with Docker Compose v2 (or Docker Desktop), access to the private METIS repository, and enough free disk space for container images, evidence files, and PostgreSQL backups. By default the frontend uses host ports <code class="language-plaintext highlighter-rouge">3000</code> (HTTPS) and <code class="language-plaintext highlighter-rouge">3080</code> (HTTP); the backend and database have no published host ports.</p>
+
+<h2 id="prepare-the-configuration">Prepare the configuration</h2>
+
+<p>Clone the repository and open its directory.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/dead42/METIS.git
+<span class="nb">cd </span>METIS
+</code></pre></div></div>
+
+<p>Copy <code class="language-plaintext highlighter-rouge">.env.example</code> to <code class="language-plaintext highlighter-rouge">.env.local</code> (<code class="language-plaintext highlighter-rouge">cp .env.example .env.local</code> on Linux/macOS, or <code class="language-plaintext highlighter-rouge">Copy-Item .env.example .env.local</code> in PowerShell). Use <code class="language-plaintext highlighter-rouge">.env.local</code> for deployment secrets, not the tracked <code class="language-plaintext highlighter-rouge">.env</code>. Set strong, distinct values for <code class="language-plaintext highlighter-rouge">POSTGRES_PASSWORD</code> and <code class="language-plaintext highlighter-rouge">ADMIN_PASSWORD</code>, and set the bootstrap account’s <code class="language-plaintext highlighter-rouge">ADMIN_EMAIL</code>.</p>
+
+<p>Generate a Fernet-compatible encryption key and set <code class="language-plaintext highlighter-rouge">AUTH_TOKEN_KEY</code> in <code class="language-plaintext highlighter-rouge">.env.local</code> to the result. Keep the key stable across restarts and store a secure copy separately from database backups. Losing or replacing it can make previously encrypted credentials unreadable.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">--rm</span> python:3.11-slim python <span class="nt">-c</span> <span class="s2">"import base64, secrets; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"</span>
+</code></pre></div></div>
+
+<h2 id="start-and-sign-in">Start and sign in</h2>
+
+<p>Build and start the services, then check their status. The first startup may take several minutes while METIS initializes PostgreSQL and loads the packaged rule and ATT&amp;CK catalogs.</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker compose <span class="nt">--env-file</span> .env.local up <span class="nt">-d</span> <span class="nt">--build</span>
+docker compose <span class="nt">--env-file</span> .env.local ps
+</code></pre></div></div>
+
+<p>On the Docker host, open <code class="language-plaintext highlighter-rouge">https://localhost:3000</code> (or your configured HTTPS port). If accessing METIS from another computer, use the configured server hostname and a certificate trusted by your browser. The default certificate is self-signed; do not bypass certificate warnings on an unfamiliar server. Sign in with the bootstrap admin and complete the required password change.</p>
+
+<p>Next: <a href="/METIS-docs/configure.html">Configure METIS</a>.</p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/install.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#prepare-the-configuration">Prepare the configuration</a></li><li><a href="#start-and-sign-in">Start and sign in</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>

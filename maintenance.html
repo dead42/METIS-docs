@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintain METIS · METIS Documentation</title>
+  <meta name="description" content="Preserve your deployment data and keep the running containers current.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html" aria-current="page">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html" aria-current="page">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Operations</p>
+        <h1>Maintain METIS</h1>
+        <p class="lead">Preserve your deployment data and keep the running containers current.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#back-up">Back up</a></li><li><a href="#update">Update</a></li><li><a href="#troubleshoot">Troubleshoot</a></li></ul>
+        </nav>
+
+      <h2 id="back-up">Back up</h2>
+
+<p>Preserve PostgreSQL, separately protect the encryption key and deployment configuration, and test restoration in an isolated environment. Do not use <code class="language-plaintext highlighter-rouge">docker compose down -v</code> to restart METIS: <code class="language-plaintext highlighter-rouge">-v</code> can remove the project’s named volumes.</p>
+
+<h2 id="update">Update</h2>
+
+<p>After backing up, pull the intended repository revision and run:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker compose <span class="nt">--env-file</span> .env.local up <span class="nt">-d</span> <span class="nt">--build</span>
+docker compose <span class="nt">--env-file</span> .env.local ps
+</code></pre></div></div>
+
+<p>Source changes are built into the images. Confirm the new backend and frontend are healthy.</p>
+
+<h2 id="troubleshoot">Troubleshoot</h2>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker compose <span class="nt">--env-file</span> .env.local logs <span class="nt">--tail</span> 100 backend frontend postgres
+</code></pre></div></div>
+
+<p>Check the encryption key, database credentials, port availability, and certificate before changing the deployment. Review logs locally and remove sensitive details before sharing them.</p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/maintenance.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#back-up">Back up</a></li><li><a href="#update">Update</a></li><li><a href="#troubleshoot">Troubleshoot</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>

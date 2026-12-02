@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configure METIS · METIS Documentation</title>
+  <meta name="description" content="Set deployment options, manage analyst accounts, and connect approved integrations.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html" aria-current="page">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html" aria-current="page">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Getting started</p>
+        <h1>Configure METIS</h1>
+        <p class="lead">Set deployment options, manage analyst accounts, and connect approved integrations.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#host-and-storage-settings">Host and storage settings</a></li><li><a href="#admin-settings">Admin Settings</a></li></ul>
+        </nav>
+
+      <h2 id="host-and-storage-settings">Host and storage settings</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Setting</th>
+      <th>What to configure</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">FRONTEND_PORT</code>, <code class="language-plaintext highlighter-rouge">FRONTEND_HTTP_PORT</code></td>
+      <td>Change these if the defaults conflict with another service. Use HTTPS for normal operation.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">SSL_HOSTNAME</code>, <code class="language-plaintext highlighter-rouge">HOST_IP</code></td>
+      <td>Set the intended hostname and, if needed, an IP used by clients before the first start. The generated certificate is persisted; changing environment values alone does not replace an existing certificate.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POSTGRES_DB</code>, <code class="language-plaintext highlighter-rouge">POSTGRES_USER</code>, <code class="language-plaintext highlighter-rouge">POSTGRES_PASSWORD</code></td>
+      <td>Configure these before initializing a new database. Editing the environment file does not reset credentials in an existing PostgreSQL volume.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ADMIN_EMAIL</code>, <code class="language-plaintext highlighter-rouge">ADMIN_PASSWORD</code></td>
+      <td>Bootstrap values for a fresh database. Use the application’s account tools to manage existing accounts.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">AUTH_TOKEN_KEY</code></td>
+      <td>Supply a Fernet-compatible key in production and protect it as a secret.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="admin-settings">Admin Settings</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Area</th>
+      <th>First-time setup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>User Management</strong></td>
+      <td>Review and approve analyst accounts. Assign administrative privileges only where needed.</td>
+    </tr>
+    <tr>
+      <td><strong>Data Sources</strong></td>
+      <td>Add approved connection targets under <strong>Trusted Connection Targets</strong>, then configure and test each source. Avoid unnecessarily broad target ranges.</td>
+    </tr>
+    <tr>
+      <td><strong>AI Assistant</strong></td>
+      <td>Optional. Enable AI, configure an approved provider and model, and select <strong>Test Connection</strong>. Review your organization’s rules for sending case information to any external provider. Report drafting specifically requires a supported local OpenAI-compatible provider.</td>
+    </tr>
+    <tr>
+      <td><strong>IPAM Discovery RBAC</strong></td>
+      <td>Review who may run discovery and which networks they are authorized to inventory.</td>
+    </tr>
+    <tr>
+      <td><strong>Database</strong>, <strong>Session</strong>, <strong>Audit Log</strong></td>
+      <td>Set operational policies, review database health, and decide who may create or restore backups.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/METIS-docs/assets/admin-settings.png" alt="METIS Admin Settings with User Management and a fictional demo account" /></p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/configure.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#host-and-storage-settings">Host and storage settings</a></li><li><a href="#admin-settings">Admin Settings</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>

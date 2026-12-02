@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Use METIS · METIS Documentation</title>
+  <meta name="description" content="Organize investigations and hunts by mission without duplicating historical records.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html" aria-current="page">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html" aria-current="page">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Workflows</p>
+        <h1>Use METIS</h1>
+        <p class="lead">Organize investigations and hunts by mission without duplicating historical records.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#missions-and-global-operations">Missions and Global Operations</a></li><li><a href="#investigations-and-hunt-ops">Investigations and Hunt Ops</a></li><li><a href="#ip-inventory-and-intelligence">IP inventory and intelligence</a></li></ul>
+        </nav>
+
+      <h2 id="missions-and-global-operations">Missions and Global Operations</h2>
+
+<p>Use <strong>Global Operations</strong> for day-to-day records that do not belong to a mission. Open <strong>Missions</strong> to create a threat hunt or incident operation, then use the workspace selector to switch context.</p>
+
+<p><img src="/METIS-docs/assets/mission-workspace.png" alt="METIS mission workspace with a demo incident operation and linked records" /></p>
+
+<ul>
+  <li>Use a <strong>Shared</strong> mission when creating investigations and hunts directly in a workspace. Use <strong>Find and link an existing record</strong> to reuse older records without copying them. The investigation and hunt lists can also widen their search across workspaces.</li>
+  <li>A <strong>Restricted</strong> mission protects the workspace and its links and observations. It does <strong>not</strong> make an already accessible investigation, hunt, or IPAM record private. Do not rely on a restricted link to protect the underlying record.</li>
+  <li>Use mission IPAM to link inventory entries and add mission-specific observations. Keep the primary asset data in the shared inventory. Archive a mission when it is done to retain its history.</li>
+</ul>
+
+<h2 id="investigations-and-hunt-ops">Investigations and Hunt Ops</h2>
+
+<ol>
+  <li>Open <strong>Investigations</strong> and select <strong>New Investigation</strong>. Record the title, severity, status, analyst, and findings. Add indicators, affected systems, and evidence when available.</li>
+  <li>Use comments and the timeline to record updates. Link relevant detection rules and map supported behaviors to MITRE ATT&amp;CK techniques. Keep observed facts separate from hypotheses and recommendations.</li>
+  <li>For proactive work, open <strong>Hunt Ops</strong>, start a hunt or use a template, and record hypotheses, sources, evidence, and verdicts. Link an investigation when a hunt finding needs case management.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/investigation.png" alt="METIS investigation detail with a fictional DNS investigation and case metadata" /></p>
+
+<h2 id="ip-inventory-and-intelligence">IP inventory and intelligence</h2>
+
+<p>Use <strong>IPAM</strong> to look up devices and subnets, maintain inventory, and review topology evidence. An inferred link is not a confirmed physical connection. Use <strong>Intel Requests</strong> to ask for information and follow its status. Use <strong>Detection Engineering</strong> and <strong>MITRE ATT&amp;CK</strong> to manage rules and review technique mappings; a mapped rule alone does not establish that it is deployed or effective.</p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/use-metis.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#missions-and-global-operations">Missions and Global Operations</a></li><li><a href="#investigations-and-hunt-ops">Investigations and Hunt Ops</a></li><li><a href="#ip-inventory-and-intelligence">IP inventory and intelligence</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>
