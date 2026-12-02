@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Settings · METIS Documentation</title>
+  <meta name="description" content="Back up data, check system health, connect integrations, and manage how METIS communicates.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html" aria-current="page">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html" aria-current="page">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Operations</p>
+        <h1>Admin Settings</h1>
+        <p class="lead">Back up data, check system health, connect integrations, and manage how METIS communicates.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#database">Database</a></li><li><a href="#system">System</a></li><li><a href="#rule-repo">Rule Repo</a></li><li><a href="#data-sources">Data Sources</a></li><li><a href="#ai-assistant">AI Assistant</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#webhooks">Webhooks</a></li><li><a href="#chat">Chat</a></li></ul>
+        </nav>
+
+      <p>Sign in as an administrator and open <strong>Admin Settings</strong>. If a tab is not visible, scroll the tab bar horizontally. The screenshots below show an isolated demonstration instance, not a production deployment.</p>
+
+<h2 id="database">Database</h2>
+
+<ol>
+  <li>Check <strong>Health Status</strong>, database size, and record counts before an upgrade, backup, or import. Investigate connection or disk-space issues before starting a large operation.</li>
+  <li>Select <strong>Export Data Backup</strong> to download an application-level, data-only backup. Store it in approved encrypted storage. Keep your PostgreSQL backup, deployment configuration, and encryption key separately; the application export does not replace them.</li>
+  <li>Use <strong>Import Data</strong> to upload an application backup and review the import before confirming. <strong>Merge</strong> adds data and remaps IDs; <strong>Replace</strong> overwrites supported local data. Make a fresh backup and rehearse a replace operation in a disposable instance first.</li>
+  <li>For a transfer from another METIS instance, open <strong>Remote Import</strong>. Enter the approved source URL and account, keep TLS verification enabled, and run <strong>Test Connection</strong>. Review the categories and run <strong>Dry Run</strong> before <strong>Start Import</strong>. Review results and <strong>Import History</strong> afterward.</li>
+</ol>
+
+<p><strong>Clear Database</strong> is destructive. It is not a way to restart METIS or fix a failed connection.</p>
+
+<p><img src="/METIS-docs/assets/admin/database.png" alt="Database tab showing health, record counts, and backup and import options" /></p>
+
+<h2 id="system">System</h2>
+
+<ol>
+  <li>Open <strong>System</strong> to check the application and runtime versions, database engine, active sessions, and database health.</li>
+  <li>After an upgrade, verify the expected application version and that the database is healthy. If the screen does not explain an issue, use the Compose status and logs in <a href="/METIS-docs/maintenance.html">Maintenance</a>.</li>
+  <li>When reporting an issue, include the version, approximate time, and affected workflow. Remove hostnames and other internal details before sharing outside your team.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/system.png" alt="System tab showing application version and database health in the demo" /></p>
+
+<h2 id="rule-repo">Rule Repo</h2>
+
+<p>Use <strong>Rule Repo</strong> to distribute rules to consumers. Author and maintain rules in <strong>Detection Engineering</strong>.</p>
+
+<ol>
+  <li>Enable the repository only if you intend to distribute rules. Under <strong>Authentication</strong>, prefer API-key mode for controlled access. Select <strong>Generate Key</strong>, name the key for its consumer, and copy it when shown. Keep it in a secret store and remove unused keys.</li>
+  <li>Under <strong>Published Formats</strong>, enable only the formats your consumers need. Review <strong>Publish Filters</strong>, including the minimum severity, before sharing any feed URL.</li>
+  <li>Copy the HTTPS feed URL and configure the consumer to send its key in the <code class="language-plaintext highlighter-rouge">X-API-Key</code> header when required. Test that the feed includes the expected rules and review <strong>Recent Access</strong> to confirm the client retrieved it.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/rule-repo.png" alt="Rule Repository tab showing publication status, authentication, and format controls" /></p>
+
+<h2 id="data-sources">Data Sources</h2>
+
+<ol>
+  <li>In <strong>Trusted Connection Targets</strong>, approve the intended Elasticsearch hostname, IP address, or CIDR. Prefer an exact hostname or IP instead of a broad range. A trusted hostname follows DNS changes for that name.</li>
+  <li>Add or edit the source. Enter its HTTPS <strong>Connection URL</strong> and supply credentials in the <strong>Authentication</strong> fields, not in the URL. Keep certificate verification enabled and use an account with only the permissions needed.</li>
+  <li>Choose a matching data preset or configure query fields for your schema. Enable only the capabilities you need: <strong>Search</strong>, <strong>Contextual Suggestions</strong>, or <strong>AI Tools</strong>. Review the priority if several sources are enabled.</li>
+  <li>Run <strong>Test Connection</strong>, then <strong>Save</strong> and enable the source as appropriate. Use <strong>Test Enabled Sources</strong> to check the enabled integrations again. If a connection fails, check the target approval, TLS trust, credentials, and network access from the backend.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/data-sources.png" alt="Data Sources tab showing the Trusted Connection Targets form" /></p>
+
+<h2 id="ai-assistant">AI Assistant</h2>
+
+<ol>
+  <li>Under <strong>AI Features</strong>, enable AI only after approving the provider and reviewing what data your organization permits it to process.</li>
+  <li>In <strong>LLM Provider Configuration</strong>, choose <strong>OpenAI / Compatible</strong> or <strong>Anthropic Claude</strong>. Enter the applicable base URL, key, and default model. Use <strong>Test Connection</strong>, then <strong>Save &amp; Connect</strong> and check the connection and <strong>Available Models</strong>.</li>
+  <li>If you want a recurring <strong>Executive Summary Digest</strong>, configure the schedule separately and select <strong>Save Schedule</strong>. Review the schedule before enabling it.</li>
+  <li>Report drafting specifically requires a supported local OpenAI-compatible provider. See <a href="/METIS-docs/export-reports.html">Export reports</a> for analyst review and approval.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/ai-assistant.png" alt="AI Assistant tab showing provider settings and connection status" /></p>
+
+<h2 id="notifications">Notifications</h2>
+
+<ol>
+  <li>Open <strong>Notifications</strong> and enter a title, message, and optional link. Use a short title, include dates and time zones when relevant, and omit sensitive case details.</li>
+  <li>Select <strong>Send to All Users</strong> only when ready to broadcast. The notification goes to all active users’ inboxes and appears as a real-time alert for users who are online.</li>
+  <li>Check <strong>Recent Notifications</strong> for the send record. It does not confirm that everyone read the message.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/notifications.png" alt="Notifications tab showing the system announcement form and recent history" /></p>
+
+<h2 id="webhooks">Webhooks</h2>
+
+<ol>
+  <li>Open <strong>Webhooks</strong> and select <strong>Add Webhook</strong>. Give the integration a clear name and enter an approved HTTPS receiver URL. METIS sends an HTTP POST when a subscribed event occurs.</li>
+  <li>Select only the events the receiver needs: <strong>Investigation Created</strong>, <strong>Status Changed</strong>, <strong>Comment Added</strong>, or <strong>Analyst Assigned</strong>. Review what the receiver is allowed to store from these events.</li>
+  <li>Set a shared secret if the receiver will verify delivery. METIS sends <code class="language-plaintext highlighter-rouge">X-Webhook-Signature</code> with an HMAC-SHA256 signature when a secret is configured. Keep the secret out of the URL and have the receiver verify the signature before processing the request.</li>
+  <li>Select <strong>Create</strong>, then verify delivery with a synthetic event in a non-production environment. Confirm the receiver observed the expected event and validated its signature before relying on it.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/webhooks.png" alt="Webhooks tab showing the integration form and available event subscriptions" /></p>
+
+<h2 id="chat">Chat</h2>
+
+<ol>
+  <li>Open <strong>Chat</strong> and inspect the <strong>Chat Feature</strong> status. When enabled, the METIS chat panel, channels, and direct messages are available.</li>
+  <li>Use the toggle to enable chat or to disable it for all users. Disabling requires confirmation. Reload as a normal analyst to verify whether the chat panel is visible.</li>
+  <li>Treat this as a feature switch, not a way to delete message history.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/admin/chat.png" alt="Chat and Messaging tab showing the global Chat Feature toggle and its status" /></p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/admin-settings.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#database">Database</a></li><li><a href="#system">System</a></li><li><a href="#rule-repo">Rule Repo</a></li><li><a href="#data-sources">Data Sources</a></li><li><a href="#ai-assistant">AI Assistant</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#webhooks">Webhooks</a></li><li><a href="#chat">Chat</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>
