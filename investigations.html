@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Investigations · METIS Documentation</title>
+  <meta name="description" content="Document a security incident from initial observation to disposition, with evidence, ownership, and an explicit record of uncertainty.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/investigations.html" aria-current="page">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html">Intelligence and detection</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/investigations.html" aria-current="page">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html">Intelligence and detection</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Workflows</p>
+        <h1>Investigations</h1>
+        <p class="lead">Document a security incident from initial observation to disposition, with evidence, ownership, and an explicit record of uncertainty.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#create-and-assign">Create and assign</a></li><li><a href="#evidence-and-analysis">Evidence and analysis</a></li><li><a href="#timeline-and-case-actions">Timeline and case actions</a></li><li><a href="#limits-of-an-investigation">Limits of an investigation</a></li></ul>
+        </nav>
+
+      <h2 id="create-and-assign">Create and assign</h2>
+
+<ol>
+  <li>Select <strong>Global Operations</strong> or a shared mission, then open <strong>Investigations → New Investigation</strong>. Search first: link an existing case to a mission rather than copying it to reuse history.</li>
+  <li>Record a meaningful title, incident type, severity, assigned analyst, and description. Keep the detection time, investigation time, and time a record was entered distinct. Record the known affected systems, IOCs, and initial findings; leave unknowns explicit.</li>
+  <li>Use the list to filter by status, severity, ownership, and assignment state. When an assignment is pending, the assigned analyst can accept or decline it. Acceptance establishes ownership, not that the incident was confirmed or handled.</li>
+</ol>
+
+<p><img src="/METIS-docs/assets/features/investigations.png" alt="Investigation list with case cards, filters and workspace controls" /></p>
+
+<h2 id="evidence-and-analysis">Evidence and analysis</h2>
+
+<p>Use <strong>Edit Details</strong> to maintain findings, actions taken, recommendations, tags, and indicators. Put observations in findings, completed work in actions taken, and proposed work in recommendations. Use <strong>Comments</strong> for dated updates and <strong>Attachments</strong> for supporting files. Identify the source, collection time, and whether an artifact is an original or a working copy.</p>
+
+<p>Link relevant detection rules, hunt findings, or Intel Requests; map evidence-supported activity to ATT&amp;CK techniques. Use IPAM matches, similar cases, and the graph as leads to validate. An attack map documents an analyst’s view; it does not prove a network path. If AI is enabled, review generated triage and suggestions against primary evidence.</p>
+
+<p><img src="/METIS-docs/assets/features/investigation-detail.png" alt="Investigation detail showing case actions, activity and links to related information" /></p>
+
+<h2 id="timeline-and-case-actions">Timeline and case actions</h2>
+
+<ul>
+  <li><strong>View Timeline</strong> brings together recorded updates, status changes, assignments, and attachments. Use filters to isolate an event type. If you edit or reorder entries, preserve the original evidence and explain any material correction.</li>
+  <li><strong>Edit and deletion locks</strong> are separate controls. Check the lock and your permissions before modifying or deleting a record. A lock is not a privacy control or a substitute for backups.</li>
+  <li><strong>Merge Selected</strong> takes two cases: verify which is the <strong>Target (keep)</strong> and which is the <strong>Source (absorbed)</strong>. Review validation warnings first; the source is marked merged and hidden from the default list. <strong>Duplicate</strong>, where available, creates another case; use a mission link instead when both workspaces should reference the same record.</li>
+  <li>Record the verified outcome and remaining risks before closing. Use <strong>Generate Report</strong> for a single-case view, or <a href="/METIS-docs/export-reports.html">Export Reports</a> to choose one or more investigations and preview the scope.</li>
+</ul>
+
+<p><img src="/METIS-docs/assets/features/timeline.png" alt="Incident Response Timeline with event filters and recorded case events" /></p>
+
+<h2 id="limits-of-an-investigation">Limits of an investigation</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>What METIS records</th>
+      <th>What it does not establish</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Case severity, status, ownership, and timestamps</td>
+      <td>Actual business impact, containment, eradication, or recovery. <strong>Closed</strong> is a workflow status.</td>
+    </tr>
+    <tr>
+      <td>Comments, attachments, and timeline events</td>
+      <td>A complete sensor log, immutable chain of custody, or proof that an unrecorded event did not occur. Follow your evidence-preservation policy.</td>
+    </tr>
+    <tr>
+      <td>IOC matches, ATT&amp;CK mappings, IPAM records, and linked rules</td>
+      <td>Attribution, device compromise, live telemetry, or whether a rule is deployed and effective. No match is not proof of absence.</td>
+    </tr>
+    <tr>
+      <td>Mission membership, record links, and locks</td>
+      <td>A restricted mission does not make an already accessible case private; locks control changes, not readership.</td>
+    </tr>
+    <tr>
+      <td>AI briefs, suggestions, and generated reports</td>
+      <td>Independent verification or new evidence. Check claims against source records and respect the report’s selected scope.</td>
+    </tr>
+  </tbody>
+</table>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/investigations.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#create-and-assign">Create and assign</a></li><li><a href="#evidence-and-analysis">Evidence and analysis</a></li><li><a href="#timeline-and-case-actions">Timeline and case actions</a></li><li><a href="#limits-of-an-investigation">Limits of an investigation</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>

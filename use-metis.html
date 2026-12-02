@@ -35,6 +35,12 @@
 
             <li><a href="/METIS-docs/use-metis.html" aria-current="page">Use METIS</a></li>
 
+            <li><a href="/METIS-docs/investigations.html">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html">Intelligence and detection</a></li>
+
             <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
 
         </ul>
@@ -69,6 +75,12 @@
 
             <li><a href="/METIS-docs/use-metis.html" aria-current="page">Use METIS</a></li>
 
+            <li><a href="/METIS-docs/investigations.html">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html">Intelligence and detection</a></li>
+
             <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
 
         </ul>
@@ -93,10 +105,18 @@
 
         <nav class="mobile-outline" aria-label="On this page">
           <strong>On this page</strong>
-          <ul><li><a href="#missions-and-global-operations">Missions and Global Operations</a></li><li><a href="#investigations-and-hunt-ops">Investigations and Hunt Ops</a></li><li><a href="#ip-inventory-and-intelligence">IP inventory and intelligence</a></li></ul>
+          <ul><li><a href="#dashboard-and-search">Dashboard and search</a></li><li><a href="#missions-and-global-operations">Missions and Global Operations</a></li><li><a href="#chat-and-notification-settings">Chat and notification settings</a></li></ul>
         </nav>
 
-      <h2 id="missions-and-global-operations">Missions and Global Operations</h2>
+      <h2 id="dashboard-and-search">Dashboard and search</h2>
+
+<p>Start at <strong>Dashboard</strong> to review case status, overdue or stale work, active hunts, open Intel Requests, and ATT&amp;CK coverage. Use <strong>Quick Actions</strong> to open common workflows. <strong>Executive Summary</strong> and <strong>AI Chat</strong> depend on AI availability; check any generated claims against their sources.</p>
+
+<p>Use the search bar or <strong>Ctrl+K</strong> to find records and pivot to their source. Pay attention to the workspace banner: a page labeled <strong>This page shows global data</strong> is not filtered to the selected mission. Counts and coverage indicators reflect available METIS records, not an independent measure of incident activity.</p>
+
+<p><img src="/METIS-docs/assets/features/dashboard.png" alt="METIS Dashboard with quick actions and operational summary cards" /></p>
+
+<h2 id="missions-and-global-operations">Missions and Global Operations</h2>
 
 <p>Use <strong>Global Operations</strong> for day-to-day records that do not belong to a mission. Open <strong>Missions</strong> to create a threat hunt or incident operation, then use the workspace selector to switch context.</p>
 
@@ -108,19 +128,15 @@
   <li>Use mission IPAM to link inventory entries and add mission-specific observations. Keep the primary asset data in the shared inventory. Archive a mission when it is done to retain its history.</li>
 </ul>
 
-<h2 id="investigations-and-hunt-ops">Investigations and Hunt Ops</h2>
+<h2 id="chat-and-notification-settings">Chat and notification settings</h2>
 
-<ol>
-  <li>Open <strong>Investigations</strong> and select <strong>New Investigation</strong>. Record the title, severity, status, analyst, and findings. Add indicators, affected systems, and evidence when available.</li>
-  <li>Use comments and the timeline to record updates. Link relevant detection rules and map supported behaviors to MITRE ATT&amp;CK techniques. Keep observed facts separate from hypotheses and recommendations.</li>
-  <li>For proactive work, open <strong>Hunt Ops</strong>, start a hunt or use a template, and record hypotheses, sources, evidence, and verdicts. Link an investigation when a hunt finding needs case management.</li>
-</ol>
+<p>The <strong>top-right chat bubble</strong> opens team chat when the feature is enabled. Choose a channel or start a direct message. Use chat for quick coordination; record decisions and evidence in the <a href="/METIS-docs/investigations.html">investigation</a> or <a href="/METIS-docs/operations.html#intel-requests">Intel Request</a>.</p>
 
-<p><img src="/METIS-docs/assets/investigation.png" alt="METIS investigation detail with a fictional DNS investigation and case metadata" /></p>
+<p><img src="/METIS-docs/assets/features/chat.png" alt="Team chat panel opened from the upper-right chat bubble" /></p>
 
-<h2 id="ip-inventory-and-intelligence">IP inventory and intelligence</h2>
+<p>The <strong>floating gear</strong> opens <strong>Notification Settings</strong>. Use it to review notifications and adjust your preferences. These are personal controls, not the <a href="/METIS-docs/admin-settings.html#notifications">administrator’s system announcements</a>. The adjacent correlation workspace rail is for notes, pivot history, and pinned entities during analysis; it is not the case record.</p>
 
-<p>Use <strong>IPAM</strong> to look up devices and subnets, maintain inventory, and review topology evidence. An inferred link is not a confirmed physical connection. Use <strong>Intel Requests</strong> to ask for information and follow its status. Use <strong>Detection Engineering</strong> and <strong>MITRE ATT&amp;CK</strong> to manage rules and review technique mappings; a mapped rule alone does not establish that it is deployed or effective.</p>
+<p><img src="/METIS-docs/assets/features/notifications.png" alt="Notification Settings opened from the floating gear" /></p>
 
       <footer class="article-footer">
         <a href="https://github.com/dead42/METIS/blob/main/docs/use-metis.md">View documentation source (access required)</a>
@@ -129,7 +145,7 @@
 
       <nav class="outline" aria-label="On this page">
         <p>On this page</p>
-        <ul><li><a href="#missions-and-global-operations">Missions and Global Operations</a></li><li><a href="#investigations-and-hunt-ops">Investigations and Hunt Ops</a></li><li><a href="#ip-inventory-and-intelligence">IP inventory and intelligence</a></li></ul>
+        <ul><li><a href="#dashboard-and-search">Dashboard and search</a></li><li><a href="#missions-and-global-operations">Missions and Global Operations</a></li><li><a href="#chat-and-notification-settings">Chat and notification settings</a></li></ul>
       </nav>
 
   </div>

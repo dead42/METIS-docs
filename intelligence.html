@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligence and detection · METIS Documentation</title>
+  <meta name="description" content="Move from aggregate trends to individual relationships, detection logic, and corroborating evidence.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/investigations.html">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html" aria-current="page">Intelligence and detection</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/investigations.html">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html" aria-current="page">Intelligence and detection</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Workflows</p>
+        <h1>Intelligence and detection</h1>
+        <p class="lead">Move from aggregate trends to individual relationships, detection logic, and corroborating evidence.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#analytics">Analytics</a></li><li><a href="#knowledge-graph">Knowledge Graph</a></li><li><a href="#mitre-attck">MITRE ATT&amp;CK</a></li><li><a href="#detection-engineering">Detection Engineering</a></li><li><a href="#correlation-hub">Correlation Hub</a></li></ul>
+        </nav>
+
+      <h2 id="analytics">Analytics</h2>
+
+<p>Choose a date range and a view: <strong>Overview</strong>, <strong>Investigations</strong>, <strong>Kill Chain</strong>, <strong>Detection Engineering</strong>, <strong>IPAM</strong>, or <strong>Correlations</strong>. Compare like-for-like periods and check definitions before sharing a chart. Use the relevant source record to explain a change; dashboard totals may be global even when a mission is selected.</p>
+
+<p><img src="/METIS-docs/assets/features/analytics.png" alt="Analytics dashboard showing date and analysis views" /></p>
+
+<h2 id="knowledge-graph">Knowledge Graph</h2>
+
+<p>Filter the graph by entity type and focus on a case, indicator, or asset. Expand neighbors; use <strong>Path</strong> to inspect a chain of connections or <strong>Link</strong> to record a manual relationship with context. Use <strong>Views</strong> to revisit a configuration, or export the view as PNG or JSON. Open the source record before treating any edge or graph path as real-world causation or attribution.</p>
+
+<p><img src="/METIS-docs/assets/features/knowledge-graph.png" alt="Knowledge Graph with connected demo case entities and graph controls" /></p>
+
+<h2 id="mitre-attck">MITRE ATT&amp;CK</h2>
+
+<p>Look up a technique in <strong>Techniques</strong> or <strong>Matrix View</strong>, then pivot into mapped rules, investigations, and hunts. Compare <strong>Coverage</strong> with the team’s detection priorities and use the watchlist for items that need follow-up. Export a Navigator layer when you need to share the mapped view. A mapped technique represents recorded coverage, not verified sensor reach or detection effectiveness.</p>
+
+<p><img src="/METIS-docs/assets/features/mitre.png" alt="MITRE ATT&amp;CK matrix view for browsing tactics and techniques" /></p>
+
+<h2 id="detection-engineering">Detection Engineering</h2>
+
+<p>Filter the repository by rule format, status, severity, or technique. Inspect rule content, notes, linked cases, and version history before changing it. Validate syntax and use representative authorized data for simulation; record true- and false-positive feedback from confirmed outcomes. Bulk audit and duplicate scanning help review the catalog, but a valid or simulated rule is not automatically deployed. For distribution, use <a href="/METIS-docs/admin-settings.html#rule-repo">Admin Settings → Rule Repo</a>.</p>
+
+<p><img src="/METIS-docs/assets/features/detection-engineering.png" alt="Detection Engineering repository with rule filters and audit controls" /></p>
+
+<h2 id="correlation-hub">Correlation Hub</h2>
+
+<p>Start with <strong>IOC Pivot</strong> to inspect where an indicator was observed. Use <strong>Campaigns</strong>, <strong>MITRE Heatmap</strong>, <strong>Asset Risk</strong>, or <strong>Rule Effectiveness</strong> to prioritize follow-up. Review the underlying cases and time window before attributing related activity to a campaign. Shared infrastructure and sparse feedback can produce misleading correlations.</p>
+
+<p><img src="/METIS-docs/assets/features/correlation-hub.png" alt="Correlation Hub with IOC Pivot, Campaigns, and other correlation views" /></p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/intelligence.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#analytics">Analytics</a></li><li><a href="#knowledge-graph">Knowledge Graph</a></li><li><a href="#mitre-attck">MITRE ATT&amp;CK</a></li><li><a href="#detection-engineering">Detection Engineering</a></li><li><a href="#correlation-hub">Correlation Hub</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>

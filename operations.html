@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operations and collaboration · METIS Documentation</title>
+  <meta name="description" content="Plan threat hunts, maintain asset inventory, share operational references, and track requests for intelligence.">
+  <link rel="stylesheet" href="/METIS-docs/assets/guide.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="/METIS-docs/"><strong>METIS</strong> <span>Documentation</span></a>
+      <a href="https://github.com/dead42/METIS">Application repository (private)</a>
+    </div>
+  </header>
+  <div class="shell">
+
+    <nav class="sidebar" aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/investigations.html">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html" aria-current="page">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html">Intelligence and detection</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    <details class="mobile-navigation">
+      <summary>Browse documentation</summary>
+      <nav aria-label="Documentation">
+
+        <p>Getting started</p>
+        <ul>
+
+            <li><a href="/METIS-docs/">Overview</a></li>
+
+            <li><a href="/METIS-docs/install.html">Install</a></li>
+
+            <li><a href="/METIS-docs/configure.html">Configure</a></li>
+
+        </ul>
+
+        <p>Workflows</p>
+        <ul>
+
+            <li><a href="/METIS-docs/use-metis.html">Use METIS</a></li>
+
+            <li><a href="/METIS-docs/investigations.html">Investigations</a></li>
+
+            <li><a href="/METIS-docs/operations.html" aria-current="page">Operations and collaboration</a></li>
+
+            <li><a href="/METIS-docs/intelligence.html">Intelligence and detection</a></li>
+
+            <li><a href="/METIS-docs/export-reports.html">Export reports</a></li>
+
+        </ul>
+
+        <p>Operations</p>
+        <ul>
+
+            <li><a href="/METIS-docs/admin-settings.html">Admin Settings</a></li>
+
+            <li><a href="/METIS-docs/maintenance.html">Maintenance</a></li>
+
+        </ul>
+
+    </nav>
+    </details>
+    <main id="content" class="article">
+      <header class="article-intro">
+        <p class="eyebrow">Workflows</p>
+        <h1>Operations and collaboration</h1>
+        <p class="lead">Plan threat hunts, maintain asset inventory, share operational references, and track requests for intelligence.</p>
+      </header>
+
+        <nav class="mobile-outline" aria-label="On this page">
+          <strong>On this page</strong>
+          <ul><li><a href="#hunt-ops">Hunt Ops</a></li><li><a href="#ipam">IPAM</a></li><li><a href="#resources">Resources</a></li><li><a href="#message-board">Message Board</a></li><li><a href="#intel-requests">Intel Requests</a></li></ul>
+        </nav>
+
+      <h2 id="hunt-ops">Hunt Ops</h2>
+
+<p>Start with <strong>New Hunt</strong> or the template library. Define the scope and success criteria, split the hunt into phases, and write hypotheses that evidence could support or refute. Record the data sources and time window, link evidence to the relevant hypothesis, and capture verdicts and unresolved gaps. Link an existing investigation or open a case when a finding requires incident tracking. A completed phase or inconclusive verdict does not prove the environment was clean.</p>
+
+<p><img src="/METIS-docs/assets/features/hunt-ops.png" alt="Hunt Ops showing the new hunt and template controls" /></p>
+
+<h2 id="ipam">IPAM</h2>
+
+<p>Add a host or subnet manually, paste addresses, or import a CSV/Excel inventory. Verify location, VLAN, and device identity before saving. Use the subnet calculator for ranges and overlaps, and <strong>Topology</strong> to inspect observed or inferred connections. <strong>Topology Lab</strong> is marked in development. Discovery and managed-device collection require appropriate authorization and configuration. Review candidate matches before relying on them: an inventory flag is not live telemetry, and inferred adjacency is not a confirmed physical link. In a mission, link inventory assets and add observations rather than duplicating inventory.</p>
+
+<p><img src="/METIS-docs/assets/features/ipam.png" alt="IPAM with inventory views and import, subnet calculator, and topology controls" /></p>
+
+<h2 id="resources">Resources</h2>
+
+<p>Open <strong>Resources</strong> to find or add approved tools, service links, and reference material. Use a clear name, category, environment, and brief description. Use grid or list view to locate the entry before opening it. Keep credentials and recovery codes in an approved secret manager; a directory entry is not a connectivity check or access grant.</p>
+
+<p><img src="/METIS-docs/assets/features/resources.png" alt="Security Resources directory showing reference categories and view controls" /></p>
+
+<h2 id="message-board">Message Board</h2>
+
+<p>Choose a channel and start a discussion with a descriptive title. Reply in-thread to keep context, and pin a useful reference when permissions allow. Use the board for durable team discussion, <a href="/METIS-docs/use-metis.html#chat-and-notification-settings">chat</a> for quick coordination, and the case record for evidence and official decisions.</p>
+
+<p><img src="/METIS-docs/assets/features/message-board.png" alt="Message Board showing channels and threaded discussions" /></p>
+
+<h2 id="intel-requests">Intel Requests</h2>
+
+<p>Open <strong>Intel Requests</strong> to submit a specific question. Include the deadline, priority, relevant case or indicators, and what a useful response should contain. Track the request as it moves through assignment and completion, and use comments or attachments for supporting material. Link or summarize verified results in the investigation. A completed request is a workflow state, not independent validation of its response.</p>
+
+<p><img src="/METIS-docs/assets/features/intel-requests.png" alt="Intel Support Requests showing request status and creation controls" /></p>
+
+      <footer class="article-footer">
+        <a href="https://github.com/dead42/METIS/blob/main/docs/operations.md">View documentation source (access required)</a>
+      </footer>
+    </main>
+
+      <nav class="outline" aria-label="On this page">
+        <p>On this page</p>
+        <ul><li><a href="#hunt-ops">Hunt Ops</a></li><li><a href="#ipam">IPAM</a></li><li><a href="#resources">Resources</a></li><li><a href="#message-board">Message Board</a></li><li><a href="#intel-requests">Intel Requests</a></li></ul>
+      </nav>
+
+  </div>
+</body>
+</html>
